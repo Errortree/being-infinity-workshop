@@ -1,4 +1,44 @@
-const express=require("express")
+[3:16 pm, 09/12/2026] awais cse vce: const express=require("express")
+const app=express()
+const port=process.env.PORT || 3000;
+
+app.use(express.static("frontend"));
+app.use(express.json());
+console.log("hi")
+console.log("hi")
+console.log("VARDHAMAN")
+const users=[
+    {
+        "id":1890,
+        "name":"John Doe",
+        "gender":"Male",
+        "image":"john.png"
+    },
+    {
+        "id":1891,
+        "name":"Jane Doe",
+        "gender":"Female",
+        "image":"jane.png"
+    }
+]
+
+//get all users
+app.get("/api/users",function(req,res){
+    res.status(200).json(users);
+});
+
+var newid = 3; 
+//add a user
+app.post("/api/users", function(req, res){
+
+  const newUser = {
+    "id" : newid++,
+    "name" : req.body.name,
+    "gender" : req.body.gender,
+    "image" : req.body.image
+  };
+  users.push(…
+[3:35 pm, 09/12/2026] awais cse vce: const express=require("express")
 const app=express()
 const port=process.env.PORT || 3000;
 
@@ -92,6 +132,22 @@ app.patch("/api/users/:id", function(req, res){
         "message":"User updated successfully"
     })
     })
+
+    app.delete("/api/users/:id", function(req, res){
+    const id=Number(req.params.id);
+    const index=findIndex(id);
+    if(index==-1)
+    {
+        return res.status(404).json({
+            "message":"user not found"
+        });
+    }
+
+    users.splice(index,1);
+    return res.status(200).json({
+        "message":"User deleted successfully"
+    })
+})
 app.listen(port,function(){
     console.log("Server is running on http://localhost:"+port)
 })
