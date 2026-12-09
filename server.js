@@ -52,6 +52,12 @@ function findIndex(id){
         }
         return -1;
 }
+//get random user
+
+app.get("/api/users/randomuser", function(req, res){
+const randomIndex=Math.floor(Math.random()*users.length);
+return res.status(200).json(users[randomIndex]);
+});
 //get user by id
 
 app.get("/api/users/:id", function(req, res){
